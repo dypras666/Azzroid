@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Azzroid
+Comment=Runs Android apps
+Comment[id]=Menjalankan aplikasi Android
+Comment[ms]=Menjalankan apl Android
+Comment[es]=Ejecuta aplicaciones de Android
+Comment[fr]=Exécute des applications Android
+Comment[de]=Führt Android-Apps aus
+Exec=/usr/bin/azzroid %f
+Icon=azzroid
+Categories=System;Emulator;
+MimeType=application/vnd.android.package-archive;
+X-AzzrOS-Size=360x640

@@ -1,0 +1,5 @@
+target/
+.DS_Store
+tests/apps/out/
+package/out/
+vendor/mkdeb/Cargo.lock

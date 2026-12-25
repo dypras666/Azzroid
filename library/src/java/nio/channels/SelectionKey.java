@@ -1,0 +1,24 @@
+package java.nio.channels;
+
+/** Stands for a channel at a selector: what is waited for, and what has come about. */
+public abstract class SelectionKey {
+    public static final int OP_READ = 1, OP_WRITE = 4, OP_CONNECT = 8, OP_ACCEPT = 16;
+    private volatile Object attachment;
+
+    protected SelectionKey() { }
+    public abstract SelectableChannel channel();
+    public abstract Selector selector();
+    public abstract boolean isValid();
+    public abstract void cancel();
+    public abstract int interestOps();
+    public abstract SelectionKey interestOps(int ops);
+    public int interestOpsOr(int ops) { synchronized (this) { int old = interestOps(); interestOps(old | ops); return old; } }
+    public int interestOpsAnd(int ops) { synchronized (this) { int old = interestOps(); interestOps(old & ops); return old; } }
+    public abstract int readyOps();
+    public final boolean isReadable() { return (readyOps() & OP_READ) != 0; }
+    public final boolean isWritable() { return (readyOps() & OP_WRITE) != 0; }
+    public final boolean isConnectable() { return (readyOps() & OP_CONNECT) != 0; }
+    public final boolean isAcceptable() { return (readyOps() & OP_ACCEPT) != 0; }
+    public final Object attach(Object o) { Object old = attachment; attachment = o; return old; }
+    public final Object attachment() { return attachment; }
+}

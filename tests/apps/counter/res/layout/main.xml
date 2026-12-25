@@ -1,0 +1,20 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="@dimen/gap">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card" android:gravity="center_vertical" android:padding="12dp">
+        <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/heart" android:contentDescription="heart" />
+        <TextView android:id="@+id/count" style="@style/Big" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" />
+        <TextView android:id="@+id/taps" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+        <Button android:id="@+id/add" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/add" />
+        <Button android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/open" android:onClick="open" />
+    </LinearLayout>
+    <EditText android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/name_hint" android:inputType="textCapWords" android:maxLines="1" />
+    <TextView android:id="@+id/hello" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" />
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <CheckBox android:id="@+id/check" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Check" />
+        <Switch android:id="@+id/sw" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="Switch " />
+        <SeekBar android:id="@+id/seek" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/check" android:max="100" android:progress="30" />
+    </RelativeLayout>
+    <Spinner android:id="@+id/spinner" android:layout_width="match_parent" android:layout_height="wrap_content" android:entries="@array/fruit" />
+    <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+</LinearLayout>

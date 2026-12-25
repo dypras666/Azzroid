@@ -1,0 +1,20 @@
+<resources>
+    <string name="app">Modern</string>
+    <color name="indigo">#3F51B5</color>
+    <style name="Theme.Modern" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/indigo</item>
+        <item name="colorPrimaryVariant">#303F9F</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#FF4081</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+    </style>
+    <style name="Theme.Newer" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#006C4C</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#89F8C7</item>
+        <item name="colorSecondaryContainer">#CEE9DA</item>
+        <item name="colorOnSecondaryContainer">#092016</item>
+        <item name="colorSurface">#FBFDF9</item>
+    </style>
+</resources>

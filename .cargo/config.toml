@@ -1,0 +1,5 @@
+# TLS needs ring, whose C and assembly code is compiled for SigerOS with this computer's clang.
+[env]
+CC_aarch64_unknown_linux_musl = "clang"
+CFLAGS_aarch64_unknown_linux_musl = "-U__musl__"
+AR_aarch64_unknown_linux_musl = { value = "tools/ar.sh", relative = true }

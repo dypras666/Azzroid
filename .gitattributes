@@ -1,0 +1,2 @@
+# The test reads lines that end in different ways, so git must not change them.
+tests/apps/streams/res/raw/lines.txt -text

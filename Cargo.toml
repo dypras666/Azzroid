@@ -1,0 +1,52 @@
+[package]
+name = "azzroid"
+version = "0.1.0"
+edition = "2021"
+description = "Azzroid, the Azzura Android Emulator: runs APK files without Android. Part of SigerOS."
+license = "MIT"
+repository = "https://github.com/dypras666/Azzroid"
+
+[features]
+default = ["window"]
+# A window of its own on macOS and Linux desktops. SigerOS builds without it and shows the picture itself.
+window = ["dep:minifb"]
+
+[dependencies]
+fontdue = { version = "0.9.3", default-features = false, features = ["hashbrown"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp"] }
+libc = "0.2"
+minifb = { version = "0.28", optional = true }
+miniz_oxide = { version = "0.8", features = ["with-alloc"] }
+tiny-skia = "0.11"
+corosensei = "0.3"
+# TLS, and the certificate authorities that Mozilla trusts: SigerOS has no list of its own.
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "ring"] }
+webpki-roots = "1"
+# What those two are built on, for certificates, digests and ciphers that apps use themselves.
+ring = "0.17"
+rustls-webpki = { version = "0.103", default-features = false, features = ["std", "ring"] }
+rustls-pki-types = "1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3
+
+# Quick to build, nearly as quick to run: for trying things.
+[profile.fast]
+inherits = "release"
+opt-level = 1
+lto = false
+codegen-units = 64
+incremental = true
+strip = false
+debug = false
+
+[profile.fast.package."*"]
+opt-level = 2

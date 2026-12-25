@@ -1,0 +1,11 @@
+Package: azzroid
+Version: @VERSION@
+Architecture: arm64
+Maintainer: SigerOS <packages@sigeros.invalid>
+Depends: azzros (>= 0.1.0)
+Section: otherosfs
+Priority: optional
+Description: Runs Android apps (.apk) on SigerOS
+ Azzroid, the Azzura Android Emulator, runs apps written in Java or Kotlin
+ with ordinary views, without Android and without a virtual machine. Apps with
+ native code, such as those made with Flutter or Unity, do not run.

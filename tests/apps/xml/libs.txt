@@ -1,0 +1,2 @@
+net.sf.kxml:kxml2:2.3.0
+com.google.code.gson:gson:2.10.1

@@ -1,0 +1,16 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="id.azzura.test.modern" android:versionCode="1" android:versionName="1.0">
+    <application android:label="@string/app" android:theme="@style/Theme.Modern" android:name=".App">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".DetailActivity" android:theme="@style/Theme.Newer" android:parentActivityName=".MainActivity" />
+        <provider android:name="androidx.startup.InitializationProvider" android:authorities="id.azzura.test.modern.androidx-startup" android:exported="false">
+            <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup" />
+            <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup" />
+            <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup" />
+        </provider>
+    </application>
+</manifest>

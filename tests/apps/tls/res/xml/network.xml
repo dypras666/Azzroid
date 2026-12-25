@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="true">wild.test</domain>
+        <trust-anchors>
+            <certificates src="@raw/ca" />
+        </trust-anchors>
+        <domain-config>
+            <domain includeSubdomains="false">pinned.wild.test</domain>
+            <pin-set>
+                <pin digest="SHA-256">du0UmWVcBARks8JbgLnxD5woBTByhUEEZfHK0OATJ2Q=</pin>
+            </pin-set>
+        </domain-config>
+        <domain-config cleartextTrafficPermitted="false">
+            <domain includeSubdomains="false">wrong.wild.test</domain>
+            <pin-set expiration="2099-01-01">
+                <pin digest="SHA-256">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</pin>
+            </pin-set>
+        </domain-config>
+        <domain-config>
+            <domain includeSubdomains="false">old.wild.test</domain>
+            <pin-set expiration="2020-01-01">
+                <pin digest="SHA-256">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</pin>
+            </pin-set>
+        </domain-config>
+        <domain-config>
+            <domain includeSubdomains="false">free.wild.test</domain>
+            <trust-anchors>
+                <certificates src="@raw/ca" overridePins="true" />
+            </trust-anchors>
+            <pin-set>
+                <pin digest="SHA-256">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</pin>
+            </pin-set>
+        </domain-config>
+    </domain-config>
+</network-security-config>

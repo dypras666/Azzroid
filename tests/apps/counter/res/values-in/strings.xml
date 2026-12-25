@@ -1,0 +1,11 @@
+<resources>
+    <string name="app">Penghitung</string>
+    <string name="second">Kedua</string>
+    <string name="count">Jumlah: %1$d</string>
+    <string name="add">Tambah</string>
+    <string name="reset">Ulang</string>
+    <string name="open">Buka</string>
+    <string name="name_hint">Nama Anda</string>
+    <string name="sure">Kembalikan jumlah ke nol?</string>
+    <plurals name="taps"><item quantity="other">%d ketukan</item></plurals>
+</resources>

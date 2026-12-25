@@ -1,0 +1,10 @@
+<resources>
+    <color name="brand">#00695C</color>
+    <dimen name="gap">16dp</dimen>
+    <style name="App" parent="@android:style/Theme.Material.Light.DarkActionBar">
+        <item name="android:colorPrimary">@color/brand</item>
+        <item name="android:colorPrimaryDark">#004D40</item>
+        <item name="android:colorAccent">#FF6F00</item>
+    </style>
+    <style name="Big"><item name="android:textSize">28sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/brand</item></style>
+</resources>

@@ -1,0 +1,5 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/fav" android:title="Favourite" android:icon="@drawable/heart" android:showAsAction="always" />
+    <item android:id="@+id/reset" android:title="@string/reset" />
+    <item android:id="@+id/dark" android:title="Check me" android:checkable="true" />
+</menu>
